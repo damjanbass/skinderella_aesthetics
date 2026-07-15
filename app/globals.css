@@ -1,26 +1,99 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jost);
+  --font-serif: var(--font-cormorant);
+  --font-heading: var(--font-cormorant);
+  /* Brand palette — sampled from logo.png */
+  --color-gold: #baa075;
+  --color-gold-deep: #83693f;
+  --color-gold-light: #e8d4af;
+  --color-silver: #aeaeae;
+  --color-cream: #faf9f7;
+  --color-ink: #141414;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #faf9f7;
+  --foreground: #141414;
+  --card: #faf9f7;
+  --card-foreground: #141414;
+  --popover: #faf9f7;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #faf9f7;
+  --secondary: #f2efe9;
+  --secondary-foreground: #141414;
+  --muted: #f2efe9;
+  --muted-foreground: #6b6b68;
+  --accent: #baa075;
+  --accent-foreground: #141414;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e4e1da;
+  --input: #e4e1da;
+  --ring: #83693f;
+  --radius: 0.125rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Scroll reveal (components/reveal.tsx). SSR renders data-reveal="shown";
+   the hidden state is only ever applied client-side to below-viewport
+   elements, so content stays visible without JavaScript. */
+[data-reveal] {
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none;
+  }
+  [data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
 }
